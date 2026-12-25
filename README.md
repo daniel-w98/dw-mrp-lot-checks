@@ -1,4 +1,4 @@
-# Manufacturing Lot Checks for Odoo 19
+# Manufacturing Lot Checks for Odoo 17
 
 Warns when a lot trail is broken or a product outlives its ingredients, and prints lots on the production order. Free and open source.
 
@@ -6,7 +6,7 @@ Warns when a lot trail is broken or a product outlives its ingredients, and prin
 
 ## The problem
 
-A flour lot goes into dough, and the dough goes into bread that you deliver. If the dough has no lot number, Odoo 19 shows no delivery for the flour lot, and no warning. Expiry dates are not compared either: a cake can get a later date than the cream inside.
+A flour lot goes into dough, and the dough goes into bread that you deliver. If the dough has no lot number, Odoo 17 shows no delivery for the flour lot, and no warning. Expiry dates are not compared either: a cake can get a later date than the cream inside.
 
 ## What it does
 
@@ -18,7 +18,7 @@ A flour lot goes into dough, and the dough goes into bread that you deliver. If 
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `17.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Manufacturing Lot Checks** and press **Activate**.
 
@@ -26,7 +26,7 @@ It needs: Manufacturing and Expiration Dates. Try new modules on a copy of your 
 
 ## Good to know
 
-- This branch is for Odoo 19. Branches `18.0` and `17.0` are for Odoo 18 and 17.
+- This branch is for Odoo 17. Branches `19.0` and `18.0` are for Odoo 19 and 18.
 - The module cannot tell which customer received the goods. It shows where the trail stops.
 - Dates are never changed without a click. Cooking or freezing can make a product last longer, so it is a choice per product.
 - This is a help for your checks, not a proof for food or medicine rules.

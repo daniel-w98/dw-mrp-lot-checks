@@ -1,6 +1,6 @@
 {
     "name": "Manufacturing Lot Checks",
-    "version": "19.0.1.0.0",
+    "version": "17.0.1.0.0",
     "summary": "Warns when a lot trail is broken or a product outlives its ingredients, and prints lots on the production order",
     "category": "Supply Chain/Manufacturing",
     "author": "Daniel Widjojo",

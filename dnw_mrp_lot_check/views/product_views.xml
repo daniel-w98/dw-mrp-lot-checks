@@ -18,21 +18,21 @@
         <field name="model">product.template</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">
-            <list create="0">
+            <tree create="0">
                 <field name="display_name" string="Product"/>
                 <field name="categ_id"/>
                 <field name="qty_available" string="On Hand"/>
                 <field name="uom_id" string="Unit" groups="uom.group_uom"/>
                 <field name="dnw_ignore_lot_trail"/>
-            </list>
+            </tree>
         </field>
     </record>
 
     <record id="action_trail_breakers" model="ir.actions.act_window">
         <field name="name">Broken Lot Trails</field>
         <field name="res_model">product.template</field>
-        <field name="view_mode">list,form</field>
-        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_product_list')})]"/>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_product_list')})]"/>
         <field name="domain">[('dnw_breaks_lot_trail', '=', True)]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No broken lot trails</p>
