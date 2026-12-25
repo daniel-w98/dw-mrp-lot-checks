@@ -14,6 +14,6 @@
         "views/product_views.xml",
         "views/stock_lot_views.xml",
     ],
-    "images": ["static/description/cover.png", "static/description/cover_screenshot.png"],
+    "images": ["static/description/cover.png"],
     "installable": True,
 }
