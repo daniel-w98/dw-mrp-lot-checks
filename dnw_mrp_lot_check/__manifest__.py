@@ -1,7 +1,7 @@
 {
     "name": "Manufacturing Lot Checks",
     "version": "20.0.1.0.0",
-    "summary": "Warns when a lot trail is broken or a product outlives its ingredients",
+    "summary": "Lot traceability and expiry date checks: warns when a lot trail is broken or a product outlives its ingredients",
     "category": "Supply Chain/Manufacturing",
     "author": "Daniel Widjojo",
     "website": "https://danielwidjojo.dev",
