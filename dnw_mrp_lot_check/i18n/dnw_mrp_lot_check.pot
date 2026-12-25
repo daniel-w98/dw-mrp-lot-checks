@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 03:32+0000\n"
-"PO-Revision-Date: 2026-12-25 03:32+0000\n"
+"POT-Creation-Date: 2026-12-25 07:03+0000\n"
+"PO-Revision-Date: 2026-12-25 07:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -55,7 +55,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_mrp_production__display_name
 #: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_product_template__display_name
 #: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_stock_lot__display_name
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_stock_move__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -75,18 +74,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_mrp_production__id
 #: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_product_template__id
 #: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_stock_lot__id
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_stock_move__id
 msgid "ID"
-msgstr ""
-
-#. module: dnw_mrp_lot_check
-#: model_terms:ir.ui.view,arch_db:dnw_mrp_lot_check.report_mrporder
-msgid "LOT-0001"
-msgstr ""
-
-#. module: dnw_mrp_lot_check
-#: model_terms:ir.ui.view,arch_db:dnw_mrp_lot_check.report_mrp_production_components
-msgid "LOT-0002"
 msgstr ""
 
 #. module: dnw_mrp_lot_check
@@ -95,9 +83,8 @@ msgid "Lot/Serial"
 msgstr ""
 
 #. module: dnw_mrp_lot_check
-#: model_terms:ir.ui.view,arch_db:dnw_mrp_lot_check.report_mrp_production_components
-#: model_terms:ir.ui.view,arch_db:dnw_mrp_lot_check.report_mrporder
-msgid "Lot/Serial:"
+#: model:ir.module.module,shortdesc:base.module_dnw_mrp_lot_check
+msgid "Manufacturing Lot Checks"
 msgstr ""
 
 #. module: dnw_mrp_lot_check
@@ -134,11 +121,6 @@ msgid "Product"
 msgstr ""
 
 #. module: dnw_mrp_lot_check
-#: model:ir.model,name:dnw_mrp_lot_check.model_stock_move
-msgid "Stock Move"
-msgstr ""
-
-#. module: dnw_mrp_lot_check
 #: model_terms:ir.ui.view,arch_db:dnw_mrp_lot_check.view_production_lot_form
 msgid ""
 "The trail is not complete. This lot was used in products without lot "
@@ -160,6 +142,11 @@ msgid ""
 msgstr ""
 
 #. module: dnw_mrp_lot_check
+#: model_terms:ir.ui.view,arch_db:dnw_mrp_lot_check.view_product_form
+msgid "Traceability"
+msgstr ""
+
+#. module: dnw_mrp_lot_check
 #: model_terms:ir.ui.view,arch_db:dnw_mrp_lot_check.view_product_list
 msgid "Unit"
 msgstr ""
@@ -178,6 +165,6 @@ msgid ""
 msgstr ""
 
 #. module: dnw_mrp_lot_check
-#: model_terms:ir.ui.view,arch_db:dnw_mrp_lot_check.report_mrp_production_components
-msgid "kg"
+#: model:ir.module.module,summary:base.module_dnw_mrp_lot_check
+msgid "Warns when a lot trail is broken or a product outlives its ingredients"
 msgstr ""

@@ -1,5 +1,3 @@
-import re
-
 from odoo import Command
 from odoo.tests import TransactionCase, new_test_user, tagged
 
@@ -14,7 +12,7 @@ class TestLotCheck(TransactionCase):
         cls.user = new_test_user(cls.env, login="dnw_mrp", groups="mrp.group_mrp_user,stock.group_stock_user")
 
     def _product(self, name, tracking="lot", **vals):
-        kind = {"type": "product"} if "is_storable" not in self.env["product.template"]._fields else {"type": "consu", "is_storable": True}
+        kind = {"type": "consu", "is_storable": True}
         return self.env["product.product"].create({"name": name, "tracking": tracking, **kind, **vals})
 
     def _lot(self, product, name, quantity=0):
@@ -35,7 +33,7 @@ class TestLotCheck(TransactionCase):
         order.action_confirm()
         order.action_assign()
         if lot:
-            order["lot_producing_ids" if "lot_producing_ids" in order._fields else "lot_producing_id"] = lot
+            order.lot_producing_ids = lot
         order.qty_producing = quantity
         order._set_qty_producing()
         order.move_raw_ids.picked = True
@@ -46,10 +44,6 @@ class TestLotCheck(TransactionCase):
         self.env.invalidate_all()
         return order
 
-    def _paper(self, order):
-        html = self.env["ir.actions.report"]._render_qweb_html("mrp.report_mrporder", order.ids)[0].decode()
-        return re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html))
-
     # lot trail
 
     def test_complete_trail(self):
@@ -59,7 +53,7 @@ class TestLotCheck(TransactionCase):
         self.assertFalse(lot.with_user(self.user).dnw_trail_note)
 
     def test_gap(self):
-        flour, dough, bread = self._product("Flour"), self._product("Dough", "none"), self._product("Bread")
+        flour, dough, bread = self._product("Flour"), self._product("Dough", False), self._product("Bread")
         lot, other = self._lot(flour, "F1", 1), self._lot(flour, "F2")
         order = self._make(dough, flour)
         self._make(bread, dough, lot=self._lot(bread, "B1"))
@@ -67,21 +61,21 @@ class TestLotCheck(TransactionCase):
         self.assertFalse(other.dnw_trail_note, "this lot was not used")
 
     def test_gap_behind_another_lot(self):
-        flour, dough, bread = self._product("Flour"), self._product("Dough"), self._product("Bread", "none")
+        flour, dough, bread = self._product("Flour"), self._product("Dough"), self._product("Bread", False)
         lot = self._lot(flour, "F1", 1)
         self._make(dough, flour, lot=self._lot(dough, "D1"))
         order = self._make(bread, dough)
         self.assertEqual(lot.dnw_trail_note, f"Bread ({order.name})")
 
     def test_many_orders(self):
-        flour, dough = self._product("Flour"), self._product("Dough", "none")
+        flour, dough = self._product("Flour"), self._product("Dough", False)
         lot = self._lot(flour, "F1", 5)
         for _i in range(5):
             self._make(dough, flour)
         self.assertIn("and 2 more", lot.dnw_trail_note)
 
     def test_ignored_product(self):
-        flour, dough = self._product("Flour"), self._product("Dough", "none")
+        flour, dough = self._product("Flour"), self._product("Dough", False)
         lot = self._lot(flour, "F1", 1)
         self._make(dough, flour)
         dough.dnw_ignore_lot_trail = True
@@ -89,13 +83,13 @@ class TestLotCheck(TransactionCase):
         self.assertFalse(lot.dnw_trail_note)
 
     def test_open_order_is_no_gap(self):
-        flour, dough = self._product("Flour"), self._product("Dough", "none")
+        flour, dough = self._product("Flour"), self._product("Dough", False)
         lot = self._lot(flour, "F1", 1)
         self._make(dough, flour, done=False)
         self.assertFalse(lot.dnw_trail_note)
 
     def test_list_of_products(self):
-        flour, salt, dough, bread, kit = self._product("Flour"), self._product("Salt", "none"), self._product("Dough", "none"), self._product("Bread"), self._product("Kit", "none")
+        flour, salt, dough, bread, kit = self._product("Flour"), self._product("Salt", False), self._product("Dough", False), self._product("Bread"), self._product("Kit", False)
         self._bom(dough, flour, salt)
         self._bom(bread, flour)
         self._bom(kit, flour).type = "phantom"
@@ -108,7 +102,7 @@ class TestLotCheck(TransactionCase):
         self.assertFalse(Template.search([("dnw_breaks_lot_trail", "=", True), ("id", "in", ours.ids)]))
 
     def test_kits_and_byproducts_in_the_list(self):
-        flour, mix, bread, husk = self._product("Flour"), self._product("Mix", "none"), self._product("Bread", "none"), self._product("Husk", "none")
+        flour, mix, bread, husk = self._product("Flour"), self._product("Mix", False), self._product("Bread", False), self._product("Husk", False)
         self._bom(mix, flour).type = "phantom"
         self._bom(bread, mix).byproduct_ids = [Command.create({"product_id": husk.id, "product_qty": 1})]
         ours = (flour | mix | bread | husk).product_tmpl_id
@@ -175,19 +169,3 @@ class TestLotCheck(TransactionCase):
         self.assertIn("CREAM-1", order.dnw_expiry_note)
         order.action_dnw_use_earlier_expiry()
         self.assertEqual(cake.expiration_date, cream.expiration_date)
-
-    # paper
-
-    def test_lots_on_paper(self):
-        flour, bread = self._product("Flour"), self._product("Bread")
-        self._lot(flour, "FLOUR-A", 2)
-        self._lot(flour, "FLOUR-B", 5)
-        order = self._make(bread, flour, lot=self._lot(bread, "BREAD-A"), quantity=3)
-        paper = self._paper(order)
-        for text in ("Lot/Serial: BREAD-A", "FLOUR-A ( 2.00", "FLOUR-B ( 1.00"):
-            self.assertIn(text, paper)
-
-    def test_paper_without_lots(self):
-        nail, box = self._product("Nail", "none"), self._product("Box", "none")
-        self.env["stock.quant"]._update_available_quantity(nail, self.stock, 5)
-        self.assertNotIn("Lot/Serial", self._paper(self._make(box, nail)))

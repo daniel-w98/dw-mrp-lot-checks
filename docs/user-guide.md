@@ -1,12 +1,11 @@
 # User guide: Manufacturing Lot Checks
 
-Warns when a lot trail is broken or a product outlives its ingredients, and prints lots on the production order.
+Warns when a lot trail is broken or a product outlives its ingredients. For Odoo 20.
 
 ## Steps
 
 1. Open **Manufacturing > Reporting > Broken Lot Trails**. Open a product there and turn on lot numbers, or tick **No Lot Trail Needed**.
 2. On a product with expiration dates, tick **Not Longer Than Ingredients** in the Inventory tab.
-3. Print a production order as always. The lots are on it.
 
 ![The flour lot shows where the trail stops](../dnw_mrp_lot_check/static/description/01_lot_ce.png)
 
@@ -20,12 +19,9 @@ Warns when a lot trail is broken or a product outlives its ingredients, and prin
 
 *Community: All products that break a trail.*
 
-![The printed order](../dnw_mrp_lot_check/static/description/04_paper.png)
-
-*The printed production order with lots.*
-
 ## Limits
 
+- Odoo 20 prints the lots on the production order itself, so this version has no print part.
 - The module cannot tell which customer received the goods. It shows where the trail stops.
 - Dates are never changed without a click. Cooking or freezing can make a product last longer, so it is a choice per product.
 - This is a help for your checks, not a proof for food or medicine rules.

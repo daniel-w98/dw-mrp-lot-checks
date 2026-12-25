@@ -6,10 +6,15 @@
         <field name="inherit_id" ref="product_expiry.view_product_form_expiry"/>
         <field name="arch" type="xml">
             <field name="use_expiration_date" position="after">
-                <field name="dnw_limit_expiry" invisible="tracking == 'none' or not use_expiration_date"/>
-                <field name="dnw_breaks_lot_trail" invisible="1"/>
-                <field name="dnw_ignore_lot_trail" invisible="tracking != 'none' or not (dnw_breaks_lot_trail or dnw_ignore_lot_trail)"/>
+                <field name="dnw_limit_expiry" invisible="not tracking or not use_expiration_date"/>
             </field>
+            <group name="traceability" position="after">
+                <group string="Traceability" name="dnw_lot_trail" groups="stock.group_production_lot"
+                       invisible="tracking or not (dnw_breaks_lot_trail or dnw_ignore_lot_trail)">
+                    <field name="dnw_breaks_lot_trail" invisible="1"/>
+                    <field name="dnw_ignore_lot_trail"/>
+                </group>
+            </group>
         </field>
     </record>
 
@@ -23,7 +28,7 @@
                 <field name="categ_id"/>
                 <field name="qty_available" string="On Hand"/>
                 <field name="uom_id" string="Unit" groups="uom.group_uom"/>
-                <field name="dnw_ignore_lot_trail"/>
+                <field name="dnw_ignore_lot_trail" width="150px"/>
             </list>
         </field>
     </record>

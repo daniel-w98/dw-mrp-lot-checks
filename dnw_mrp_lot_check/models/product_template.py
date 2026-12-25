@@ -15,7 +15,7 @@ class ProductTemplate(models.Model):
     def _dnw_trail_breakers(self):
         """Products and by-products without lot numbers that are made from a component with lot numbers, directly or in a kit."""
         Line = self.env["mrp.bom.line"].sudo()
-        boms = Line.search([("bom_id.active", "=", True), ("product_id.tracking", "!=", "none")]).bom_id
+        boms = Line.search([("bom_id.active", "=", True), ("product_id.tracking", "!=", False)]).bom_id
         kits, seen = boms.filtered(lambda bom: bom.type == "phantom"), boms.browse()
         while kits:
             seen |= kits
@@ -23,7 +23,7 @@ class ProductTemplate(models.Model):
             boms |= more
             kits = more.filtered(lambda bom: bom.type == "phantom") - seen
         boms = boms.filtered(lambda bom: bom.type != "phantom")
-        return (boms.product_tmpl_id | boms.byproduct_ids.product_id.product_tmpl_id).filtered(lambda template: template.tracking == "none")
+        return (boms.product_tmpl_id | boms.byproduct_ids.product_id.product_tmpl_id).filtered(lambda template: not template.tracking)
 
     @api.depends("tracking", "bom_ids.active", "bom_ids.type", "bom_ids.bom_line_ids.product_id.tracking")
     def _compute_dnw_breaks_lot_trail(self):
