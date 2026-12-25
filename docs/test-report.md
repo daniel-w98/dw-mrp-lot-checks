@@ -1,4 +1,4 @@
-# Test report: Manufacturing Lot Checks, Odoo 19
+# Test report: Manufacturing Lot Checks, Odoo 18
 
 Date: 25 December 2026.
 

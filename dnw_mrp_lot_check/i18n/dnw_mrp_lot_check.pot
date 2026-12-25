@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 18.0-20260619\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-25 03:32+0000\n"
 "PO-Revision-Date: 2026-12-25 03:32+0000\n"
@@ -52,14 +52,6 @@ msgid "Broken Lot Trails"
 msgstr ""
 
 #. module: dnw_mrp_lot_check
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_mrp_production__display_name
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_product_template__display_name
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_stock_lot__display_name
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_stock_move__display_name
-msgid "Display Name"
-msgstr ""
-
-#. module: dnw_mrp_lot_check
 #: model_terms:ir.actions.act_window,help:dnw_mrp_lot_check.action_trail_breakers
 msgid ""
 "Every product that is made from components with lot numbers has lot numbers "
@@ -69,14 +61,6 @@ msgstr ""
 #. module: dnw_mrp_lot_check
 #: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_mrp_production__dnw_expiry_note
 msgid "Expiry Check"
-msgstr ""
-
-#. module: dnw_mrp_lot_check
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_mrp_production__id
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_product_template__id
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_stock_lot__id
-#: model:ir.model.fields,field_description:dnw_mrp_lot_check.field_stock_move__id
-msgid "ID"
 msgstr ""
 
 #. module: dnw_mrp_lot_check

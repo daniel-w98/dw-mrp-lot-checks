@@ -2,7 +2,7 @@
 
 ## Problem
 
-A flour lot goes into dough, and the dough goes into bread that you deliver. If the dough has no lot number, Odoo 19 shows no delivery for the flour lot, and no warning. Expiry dates are not compared either: a cake can get a later date than the cream inside. We repeated this on Odoo 19, 18 and 17 before we built the module.
+A flour lot goes into dough, and the dough goes into bread that you deliver. If the dough has no lot number, Odoo 18 shows no delivery for the flour lot, and no warning. Expiry dates are not compared either: a cake can get a later date than the cream inside. We repeated this on Odoo 19, 18 and 17 before we built the module.
 
 ## The module must
 

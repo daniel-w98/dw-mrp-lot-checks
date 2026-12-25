@@ -9,7 +9,7 @@ class MrpProduction(models.Model):
 
     def _dnw_finished_lots(self):
         """The lots of the finished product, before and after the order is done."""
-        return self.lot_producing_ids | self.move_finished_ids.filtered(lambda move: move.product_id == self.product_id).move_line_ids.lot_id
+        return self.lot_producing_id | self.move_finished_ids.filtered(lambda move: move.product_id == self.product_id).move_line_ids.lot_id
 
     def _dnw_first_expiring_lot(self):
         """The lot used in this order that expires first."""
@@ -30,7 +30,7 @@ class MrpProduction(models.Model):
     @api.depends(
         "product_id.dnw_limit_expiry", "move_raw_ids.move_line_ids.quantity", "move_raw_ids.move_line_ids.lot_id.expiration_date",
         "move_finished_ids.move_line_ids.lot_id.expiration_date",
-        "lot_producing_ids.expiration_date",
+        "lot_producing_id.expiration_date",
     )
     def _compute_dnw_expiry_note(self):
         for order in self:
