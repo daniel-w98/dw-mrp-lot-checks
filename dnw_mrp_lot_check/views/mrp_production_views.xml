@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view" model="ir.ui.view">
+        <field name="name">mrp.production.form.dnw.lot.check</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning d-flex align-items-center gap-3 mb-0" role="alert" invisible="not dnw_expiry_note">
+                    <div class="flex-grow-1"><field name="dnw_expiry_note" nolabel="1"/></div>
+                    <button name="action_dnw_use_earlier_expiry" type="object" string="Use Earlier Date" class="btn-secondary text-nowrap"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

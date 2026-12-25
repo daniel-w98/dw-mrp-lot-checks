@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_production_lot_form" model="ir.ui.view">
+        <field name="name">stock.lot.form.dnw.lot.check</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert" invisible="not dnw_trail_note">
+                    The trail is not complete. This lot was used in products without lot numbers: <field name="dnw_trail_note" class="fw-bold" nolabel="1"/>. Customers who received them are not in the list of transfers.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

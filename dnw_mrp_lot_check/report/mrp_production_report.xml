@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_mrporder" inherit_id="mrp.report_mrporder">
+        <xpath expr="//span[@t-field='o.product_id']" position="after">
+            <t t-set="dnw_finished_lots" t-value="o._dnw_finished_lots()"/>
+            <div t-if="dnw_finished_lots" class="small">Lot/Serial: <span t-out="', '.join(dnw_finished_lots.mapped('name'))">LOT-0001</span></div>
+        </xpath>
+    </template>
+
+    <template id="report_mrp_production_components" inherit_id="mrp.report_mrp_production_components">
+        <xpath expr="//span[@t-field='raw_line.product_id']" position="after">
+            <div t-foreach="raw_line._dnw_lots_to_print()" t-as="dnw_lot" class="small">
+                Lot/Serial: <span t-out="dnw_lot[0].name">LOT-0002</span>
+                (<span t-out="dnw_lot[1]" t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}">5.00</span> <span t-out="dnw_lot[2].name" groups="uom.group_uom">kg</span>)
+            </div>
+        </xpath>
+    </template>
+</odoo>
